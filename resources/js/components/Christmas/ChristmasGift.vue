@@ -21,8 +21,6 @@ const confettiPieces = Array.from({ length: 200 }, (_, i) => ({
 
 const soundEnabled = ref(true);
 
-const whistleSound = new Audio('/sounds/christmas-whistle.mp3');
-
 let confettiTimeout;
 
 function openGift() {
@@ -162,13 +160,15 @@ function playWhistle() {
     </TransitionGroup>
 
     <div class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md">
-        <div class="relative w-full max-w-lg rounded-2xl border border-[#d6b66f]/30 bg-[#183a2a] p-8 text-center shadow-2xl">
+        <div
+            class="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#d6b66f]/30 bg-[#183a2a] p-8 text-center shadow-2xl"
+        >
             <button
                 @click="$emit('close')"
-                class="absolute top-4 right-4 rounded-lg p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
+                class="fixed top-5 right-5 z-[110] rounded-lg border border-white/10 bg-[#183a2a] p-3 text-white/70 shadow-xl transition hover:bg-[#b83d35] hover:text-white"
                 aria-label="Zavrieť"
             >
-                <X :size="20" />
+                <X :size="22" />
             </button>
 
             <div v-if="!giftOpened">
@@ -187,7 +187,7 @@ function playWhistle() {
                 </button>
             </div>
 
-            <div v-else class="py-8">
+            <div v-else class="w-full py-8">
                 <div class="text-7xl">❤️</div>
 
                 <h2 class="mt-6 font-serif text-3xl font-bold text-[#e5c27b]">Veselé Vianoce, Zúbok!</h2>
@@ -195,6 +195,14 @@ function playWhistle() {
                 <p class="mt-6 text-sm leading-8 text-white/75">
                     Aj keď niekedy narobíš viac chaosu než všetci škriatkovia dohromady, Vianoce by bez teba neboli také krásne.
                 </p>
+
+                <div class="mx-auto mt-6 w-full max-w-[260px] overflow-hidden rounded-xl border border-[#d6b66f]/30 bg-black/20 p-2">
+                    <img
+                        src="/images/christmas/zubok_love.jpg"
+                        alt="Vianočná fotografia našej rodiny"
+                        class="max-h-36 w-full rounded-lg object-cover sm:max-h-44"
+                    />
+                </div>
 
                 <div class="mt-8 rounded-xl border border-[#d6b66f]/20 bg-black/20 p-6">
                     <Heart class="mx-auto text-rose-400" :size="30" fill="currentColor" />

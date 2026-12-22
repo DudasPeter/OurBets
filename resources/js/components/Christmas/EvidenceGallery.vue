@@ -6,22 +6,22 @@ const selected = ref(null);
 
 const photos = [
     {
-        src: '/images/christmas/zubok-elf.jpg',
+        src: '/images/christmas/zubok_elf_claude.jpg',
         title: 'Oficiálna fotografia',
         description: 'Personálny preukaz zamestnankyne.',
     },
     {
-        src: '/images/christmas/zubok-cookies.jpg',
+        src: '/images/christmas/zubok_cake.jpg',
         title: 'Miesto činu',
         description: 'Podozrivá aktivita v sklade koláčikov.',
     },
     {
-        src: '/images/christmas/zubok-gifts.jpg',
+        src: '/images/christmas/zubok_helper.jpg',
         title: 'Poškodené darčeky',
         description: 'Dôkaz predčasného otvárania.',
     },
     {
-        src: '/images/christmas/zubok-workshop.jpg',
+        src: '/images/christmas/zubok_workshop.jpg',
         title: 'Santova dielňa',
         description: 'Zamestnankyňa počas pracovnej doby.',
     },
