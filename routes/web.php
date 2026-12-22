@@ -6,6 +6,26 @@ use App\Models\Zuby;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+
+//VIANOCE
+Route::get('/santova-databaza', function () {
+    return Inertia::render('Christmas/Zubok');
+})->name('christmas.zubok');
+
+
+Route::get('/operation-zubok', function () {
+    return Inertia::render('Christmas/Index');
+})->name('christmas.index');
+
+
+
+
+
+
+
+
+
+
 Route::get('/', fn () => Inertia::render('welcome-ninka'))->name('home');
 
 Route::get('/zuby', fn () => Inertia::render('zuby'))->name('zuby');
