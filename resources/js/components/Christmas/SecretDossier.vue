@@ -15,40 +15,64 @@ const emit = defineEmits(['unlocked']);
 
 const questions = [
     {
-        question: 'Kto podľa Santových záznamov najčastejšie kontroluje darčeky pred Vianocami?',
-        answers: ['Santa Claus', 'Zvedavý škriatok', 'Poštový sob', 'Zúbok'],
+        question: 'Čo sa stane, keď niekto požiada Zúbok, aby sa podelila o svoje jedlo?',
+        answers: [
+            'Bez váhania sa rozdelí.',
+            'Ponúkne mu posledný kúsok.',
+            'Začne sa tváriť, že nepočula.',
+            'Považuje to za osobný útok na svoje zásoby.',
+        ],
         correct: 3,
     },
     {
-        question: 'Čo sa stane, keď škriatok zje všetky pripravené koláčiky?',
-        answers: ['Dostane odmenu', 'Musí napiecť nové', 'Nikto si to nevšimne', 'Santa zruší Vianoce'],
-        correct: 1,
+        question: 'Aký je najlepší spôsob, ako presvedčiť Zúbok, že nemá pravdu?',
+        answers: [
+            'Pokojne jej vysvetliť argumenty.',
+            'Ukázať jej dôkazy.',
+            'Počkať, kým sama zmení názor.',
+            'Pripraviť sa na dlhé vyšetrovanie, pretože Zúbok sa nevzdáva.',
+        ],
+        correct: 3,
     },
     {
-        question: 'Ktorý dopravný prostriedok používa Santa na rozvoz darčekov?',
-        answers: ['Vianočný autobus', 'Sánky so sobmi', 'Snežný skúter', 'Vlak Severného pólu'],
-        correct: 1,
-    },
-    {
-        question: 'Čo je najdôležitejšou výbavou každého vianočného škriatka?',
-        answers: ['Kladivo a skrutkovač', 'Mapa sveta', 'Vianočná nálada a zásoba koláčikov', 'Budík na skoré vstávanie'],
+        question: 'Čo robí Zúbok, keď dostane dôležitú úlohu?',
+        answers: [
+            'Urobí ju, keď bude čas.',
+            'Zabudne na ňu.',
+            'Splní ju dôsledne a podľa vlastných pravidiel.',
+            'Deleguje ju na prvého okoloidúceho.',
+        ],
         correct: 2,
     },
     {
-        question: 'Čo urobí Santa, keď zistí, že darček bol otvorený predčasne?',
-        answers: ['Začne vyšetrovanie', 'Otvorí všetky ostatné', 'Zavolá policajného soba', 'Tvári sa, že nič nevidel'],
-        correct: 0,
+        question: 'Čo je najväčšou hrozbou pre cudzieho človeka, ktorý sa pokúsi nadviazať kontakt so Zúbkom?',
+        answers: [
+            'Dostane vrúcne objatie.',
+            'Bude pozvaný na večeru.',
+            'Zúbok ho podrobí dôkladnej bezpečnostnej kontrole.(Pravdepodobne neprejde)',
+            'Okamžite mu zverí všetky svoje tajomstvá.',
+        ],
+        correct: 2,
+    },
+    {
+        question: 'Ktorá situácia predstavuje najvyšší stupeň ohrozenia v Santovej dielni?',
+        answers: [
+            'Zmizne jeden darček.',
+            'Soby sa zatúlajú.',
+            'Niekto sa pokúsi zjesť Zúbkove koláčiky.',
+            'Cudzí škriatok zje Zúbkove koláčiky a ešte jej povie, že má pravdu.',
+        ],
+        correct: 3,
     },
 ];
-
 const records = [
-    'Ukradnuté koláčiky: 27 ks',
-    'Predčasne otvorené darčeky: 4 ks',
-    'Počet neposlušností: 999+',
-    'Pokusy o útek: 3',
-    'Dôvera Santu: prekvapivo vysoká',
+    'Ochrana potravinových zásob: MAXIMÁLNA',
+    'Ochota deliť sa o jedlo: KRITICKY NÍZKA',
+    'Miera tvrdohlavosti: 999+',
+    'Dôslednosť pri plnení vlastných pravidiel: 100 %',
+    'Dôvera voči cudzím osobám: PRÍSNE OBMEDZENÁ',
+    'Odporúčanie Santu: NIKDY NEBRAŤ JEJ JEDLO',
 ];
-
 const question = computed(() => questions[currentQuestion.value]);
 const passed = computed(() => score.value >= 4);
 
@@ -118,8 +142,9 @@ function restartQuiz() {
                     <FileWarning class="mx-auto text-red-200" :size="42" />
 
                     <p class="mx-auto mt-4 max-w-md text-sm leading-6 text-red-100/70">
-                        Tento dokument obsahuje kompromitujúce informácie o zamestnankyni Zúbok. Prístup je povolený iba osobám s bezpečnostnou
-                        previerkou.
+                        Tento dokument obsahuje prísne tajné informácie o zamestnankyni Zúbok. Evidované sú opakované incidenty s potravinovými
+                        zásobami, nekompromisný prístup k vlastným rozhodnutiam a podozrivo nízka dôvera voči cudzím osobám. Prístup je povolený iba
+                        po úspešnej bezpečnostnej previerke.
                     </p>
 
                     <div class="mx-auto mt-6 max-w-sm rounded-xl border border-red-200/20 bg-red-950/30 p-4">
@@ -289,14 +314,14 @@ function restartQuiz() {
                         ACCESS GRANTED
                     </div>
 
-                    <div class="mt-5 text-xs font-black tracking-widest text-red-200">DÔKAZY PROTI ZÚBOKU</div>
+                    <div class="mt-5 text-xs font-black tracking-widest text-red-200">DÔKAZY PROTI ZÚBKU</div>
                 </div>
 
                 <div v-for="record in records" :key="record" class="border-b border-white/10 pb-3 text-sm">
                     <span class="mr-3 text-red-300">✓</span>{{ record }}
                 </div>
 
-                <p class="pt-4 text-center text-xs text-red-200 italic">„Toto sa ku Zúbok nesmie dostať!“ — Santa</p>
+                <p class="pt-4 text-center text-xs text-red-200 italic">„Toto sa ku Zúbku nesmie dostať!“ — Santa</p>
             </div>
         </div>
     </section>

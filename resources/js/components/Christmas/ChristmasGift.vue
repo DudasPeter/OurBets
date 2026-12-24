@@ -174,7 +174,7 @@ function playWhistle() {
             <div v-if="!giftOpened">
                 <div class="animate-bounce py-8 text-8xl">🎁</div>
 
-                <h2 class="font-serif text-3xl font-bold text-[#e5c27b]">Špeciálny darček pre Zúbok</h2>
+                <h2 class="font-serif text-3xl font-bold text-[#e5c27b]">Špeciálny darček pre Zúbka</h2>
 
                 <p class="mt-5 text-sm leading-7 text-white/60">Santa pripravil ešte jednu poslednú vec. Ale táto je iba pre teba.</p>
 

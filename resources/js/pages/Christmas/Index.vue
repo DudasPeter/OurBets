@@ -15,10 +15,12 @@ import SantaInterrogation from '@/components/Christmas/SantaInterrogation.vue';
 import SantaVerdict from '@/components/Christmas/SantaVerdict.vue';
 import SecretDossier from '@/components/Christmas/SecretDossier.vue';
 import WorkshopHero from '@/components/Christmas/WorkshopHero.vue';
+import ChristmasIntro from '@/components/Christmas/ChristmasIntro.vue';
 
 const activeTab = ref('profile');
 const verdict = ref(null);
 const giftOpened = ref(false);
+// const introComplete = ref(false);
 
 const dossierUnlocked = ref(false);
 
@@ -45,50 +47,54 @@ const setVerdict = (value) => {
     <Head title="Operation ZÚBOK | Santova dielňa" />
 
     <div class="min-h-screen overflow-hidden bg-[#10251c] text-[#f5edda]">
-        <ChristmasEffects />
-        <WorkshopHero />
+<!--        <ChristmasIntro v-if="!introComplete" @complete="introComplete = true" />-->
 
-        <main class="relative z-10 mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-            <ChristmasNavigation :tabs="tabs" :active-tab="activeTab" @change="activeTab = $event" />
-            <div class="mx-auto mt-5 w-full max-w-6xl px-4">
-                <SantaTerminal :active-tab="activeTab" />
-            </div>
+<!--        <template v-else>-->
+            <ChristmasEffects />
+            <WorkshopHero />
 
-            <Transition name="page" mode="out-in">
-                <div :key="activeTab" class="mt-8">
-                    <ElfProfile v-if="activeTab === 'profile'" />
-
-                    <ElfSkills v-else-if="activeTab === 'skills'" />
-
-                    <IncidentRegister v-else-if="activeTab === 'incidents'" />
-
-                    <EvidenceGallery v-else-if="activeTab === 'gallery'" />
-
-                    <SantaInterrogation v-else-if="activeTab === 'interrogation'" @verdict="setVerdict" />
-
-                    <SantaVerdict
-                        v-else-if="activeTab === 'verdict'"
-                        :verdict="verdict"
-                        @open-gift="giftOpened = true"
-                        @go-to-interrogation="activeTab = 'interrogation'"
-                    />
+            <main class="relative z-10 mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+                <ChristmasNavigation :tabs="tabs" :active-tab="activeTab" @change="activeTab = $event" />
+                <div class="mx-auto mt-5 w-full max-w-6xl px-4">
+                    <SantaTerminal :active-tab="activeTab" />
                 </div>
-            </Transition>
 
-            <SecretDossier class="mt-10" @unlocked="dossierUnlocked = true" />
+                <Transition name="page" mode="out-in">
+                    <div :key="activeTab" class="mt-8">
+                        <ElfProfile v-if="activeTab === 'profile'" />
 
-            <Transition name="page">
-                <ChristmasCertificate v-if="missionComplete" />
-            </Transition>
+                        <ElfSkills v-else-if="activeTab === 'skills'" />
 
-            <ChristmasGift v-if="giftOpened" @close="giftOpened = false" />
+                        <IncidentRegister v-else-if="activeTab === 'incidents'" />
 
-            <footer class="mt-20 border-t border-white/10 pt-8 text-center">
-                <div class="font-serif text-xl text-[#e5c27b]">Santa's Workshop</div>
-                <p class="mt-2 text-xs text-white/40">Severný pól · Personálne oddelenie · 2026</p>
-                <p class="mt-1 text-[10px] text-white/25">Operation ZÚBOK · Prísne dôverné</p>
-            </footer>
-        </main>
+                        <EvidenceGallery v-else-if="activeTab === 'gallery'" />
+
+                        <SantaInterrogation v-else-if="activeTab === 'interrogation'" @verdict="setVerdict" />
+
+                        <SantaVerdict
+                            v-else-if="activeTab === 'verdict'"
+                            :verdict="verdict"
+                            @open-gift="giftOpened = true"
+                            @go-to-interrogation="activeTab = 'interrogation'"
+                        />
+                    </div>
+                </Transition>
+
+                <SecretDossier class="mt-10" @unlocked="dossierUnlocked = true" />
+
+                <Transition name="page">
+                    <ChristmasCertificate v-if="missionComplete" />
+                </Transition>
+
+                <ChristmasGift v-if="giftOpened" @close="giftOpened = false" />
+
+                <footer class="mt-20 border-t border-white/10 pt-8 text-center">
+                    <div class="font-serif text-xl text-[#e5c27b]">Santa's Workshop</div>
+                    <p class="mt-2 text-xs text-white/40">Severný pól · Personálne oddelenie · 2026</p>
+                    <p class="mt-1 text-[10px] text-white/25">Operation ZÚBOK · Prísne dôverné</p>
+                </footer>
+            </main>
+<!--        </template>-->
     </div>
 </template>
 

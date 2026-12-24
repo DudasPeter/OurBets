@@ -16,7 +16,7 @@ const photos = [
         description: 'Podozrivá aktivita v sklade koláčikov.',
     },
     {
-        src: '/images/christmas/zubok_helper.jpg',
+        src: '/images/christmas/damaged_gifts.jpg',
         title: 'Poškodené darčeky',
         description: 'Dôkaz predčasného otvárania.',
     },

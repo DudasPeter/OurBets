@@ -1,7 +1,7 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Head } from '@inertiajs/vue3';
 import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { Gift, Snowflake, ArrowLeft, Sparkles } from 'lucide-vue-next';
+import { Snowflake } from 'lucide-vue-next';
 
 const now = ref(new Date());
 
@@ -67,16 +67,6 @@ const timeUntilFasting = computed(() => {
 });
 
 const fastingCountdown = computed(() => {
-    const diff = Math.max(0, dinnerTarget.value - now.value);
-
-    return {
-        hours: Math.floor(diff / 3600000),
-        minutes: Math.floor((diff % 3600000) / 60000),
-        seconds: Math.floor((diff % 60000) / 1000),
-    };
-});
-
-const dinnerCountdown = computed(() => {
     const diff = Math.max(0, dinnerTarget.value - now.value);
 
     return {
